@@ -1,4 +1,4 @@
-from src.transform import parse_row, transform_row
+from src.transform import parse_row, transform_row, validate_row
 
 
 def test_parse_valid_row():
@@ -28,3 +28,18 @@ def test_transform_age_to_int():
 def test_transform_none_returns_none():
     result = transform_row(None)
     assert result is None
+
+
+def test_validate_valid_row():
+    row = {"name": "JOHN", "age": 25, "city": "mumbai"}
+    assert validate_row(row) is True
+
+
+def test_validate_missing_name():
+    row = {"name": "", "age": 25, "city": "mumbai"}
+    assert validate_row(row) is False
+
+
+def test_validate_negative_age():
+    row = {"name": "JOHN", "age": -5, "city": "mumbai"}
+    assert validate_row(row) is False
