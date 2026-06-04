@@ -24,3 +24,14 @@ def transform_row(row: dict):
         "age": int(row["age"]) if row["age"] else None,
         "city": row["city"].strip()
     }
+
+
+def validate_row(row: dict):
+    """Validate a transformed row before writing to BQ."""
+    if not row:
+        return False
+    if not row.get("name"):
+        return False
+    if row.get("age") is not None and row["age"] < 0:
+        return False
+    return True
